@@ -1,19 +1,21 @@
 ---
 import { PAGE_HEADERS } from "../../consts";
 import type { FoundationPageDoc } from "../../strony";
-import PageHeader from "../PageHeader.astro";
+import { fixHanging } from "../../typography";
+import PageTitle from "../PageTitle.astro";
 import { field } from "./field";
 
+/**
+ * Tekstowa kolumna nagłówka /fundacja: pigułka, h1 i akapit pod nim – jak
+ * hero strony głównej. Zdjęcie obok stoi w fundacja.astro, poza wyspą.
+ */
 interface Props {
 	page: FoundationPageDoc;
 }
 const { page } = Astro.props;
 ---
 
-<PageHeader
-  eyebrow={PAGE_HEADERS.fundacja.eyebrow}
-  title={page.heading}
-  intro={page.tagline}
-  titleField={field(page, "heading")}
-  introField={field(page, "tagline")}
-/>
+<PageTitle eyebrow={PAGE_HEADERS.fundacja.eyebrow} title={page.heading} titleField={field(page, "heading")} />
+<p class="max-w-[32.5rem] text-xl text-body" data-tina-field={field(page, "tagline")}>
+  {fixHanging(page.tagline)}
+</p>

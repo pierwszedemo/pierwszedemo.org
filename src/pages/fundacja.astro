@@ -24,7 +24,7 @@ import {
 	SUPPORT_PATH,
 } from "../consts";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { FOUNDER_PHOTOS } from "../photos";
+import { FOUNDER_PHOTOS, TEAM_PHOTO } from "../photos";
 import { breadcrumbJsonLd } from "../schema";
 import { ACTIVITIES_DOC, FOUNDATION_PAGE_DOC, FOUNDERS, FOUNDERS_DOC } from "../strony";
 import { fixHanging } from "../typography";
@@ -70,9 +70,22 @@ const registry = [
   <Nav active="O nas" />
 
   <main id="tresc">
-    <TinaIsland name="fundacja-naglowek" wrapper={wrappers["fundacja-naglowek"]} primary>
-      <FundacjaNaglowek page={FOUNDATION_PAGE_DOC} />
-    </TinaIsland>
+    {/* Układ hero strony głównej: tekst (wyspa Tiny) z lewej, wspólne
+        zdjęcie fundatorów z prawej. Zdjęcie poza wyspą – <Image> wyrenderowany
+        na żądanie w Workerze nie ma pliku zoptymalizowanego przy buildzie. */}
+    <header class="wrap flex flex-wrap items-center gap-14 pt-6 pb-14 md:pt-10 md:pb-20">
+      <TinaIsland name="fundacja-naglowek" wrapper={wrappers["fundacja-naglowek"]} primary>
+        <FundacjaNaglowek page={FOUNDATION_PAGE_DOC} />
+      </TinaIsland>
+      <HeroPhoto
+        src={TEAM_PHOTO.src}
+        alt={TEAM_PHOTO.alt}
+        caption={FOUNDERS.map((person) => person.name.split(" ")[0]).join(" i ")}
+        position={TEAM_PHOTO.position}
+        loading="eager"
+        class="aspect-[4/5] min-w-0 flex-[1_1_20rem] md:max-w-[28rem]"
+      />
+    </header>
 
     {/* Ciemne pasmo jak „Kim jesteśmy” na stronie głównej: etykieta z lewej,
         zdanie o misji wielkim serifem, reszta drobniej. */}

@@ -1,5 +1,6 @@
 import michal from "./assets/fundatorzy/michal.jpg";
 import ola from "./assets/fundatorzy/ola.jpg";
+import razem from "./assets/fundatorzy/razem.jpg";
 
 /**
  * Zdjęcia fundatorów, klucz = `FOUNDERS[n].id`. Jedno miejsce dla slotów na
@@ -18,4 +19,15 @@ export const FOUNDER_PHOTOS = {
 		alt: "Ola Geppert w białej bluzie z granatowym krawatem, uśmiechnięta",
 		position: "object-[center_20%]",
 	},
+} as const;
+
+/**
+ * Wspólne zdjęcie fundatorów: polaroid w hero strony głównej i nagłówek
+ * /fundacja. Nie trafia do JSON-LD – węzeł NGO ma logo, a każda osoba swój
+ * portret.
+ */
+export const TEAM_PHOTO = {
+	src: razem,
+	alt: "Michał Miszczyszyn i Ola Geppert stoją obok siebie z rękami skrzyżowanymi na piersi",
+	position: "object-[center_30%]",
 } as const;

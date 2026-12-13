@@ -1,13 +1,12 @@
 ---
 import { Image } from "astro:assets";
-import { FOUNDER_PHOTOS } from "../../photos";
+import { TEAM_PHOTO } from "../../photos";
 import { FOUNDERS } from "../../strony";
 
 /**
  * Kolaż w hero: polaroid z taśmą, kaseta i naklejka „REC” z makiety.
- * Makieta miała w polaroidzie jedno wspólne zdjęcie, którego jeszcze nie ma –
- * stoją tu dwa portrety fundatorów obok siebie, te same co na /fundacja.
- * Kaseta i naklejka to ozdoba (`aria-hidden`), zdjęcia mają alt i podpis.
+ * W polaroidzie wspólne zdjęcie fundatorów, to samo co w nagłówku /fundacja.
+ * Kaseta i naklejka to ozdoba (`aria-hidden`), zdjęcie ma alt i podpis.
  */
 const names = FOUNDERS.map((person) => person.name.split(" ")[0]);
 ---
@@ -45,25 +44,16 @@ const names = FOUNDERS.map((person) => person.name.split(" ")[0]);
       class="absolute -top-[18px] left-1/2 h-[38px] w-[150px] -translate-x-1/2 rotate-4 bg-lime/80"
       aria-hidden="true"
     ></span>
-    <div class="grid min-h-0 flex-1 grid-cols-2 gap-1 overflow-hidden rounded-[3px] bg-panel">
-      {
-        FOUNDERS.map((person) => {
-          const photo = FOUNDER_PHOTOS[person.id];
-          return (
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              format="webp"
-              widths={[240, 480, 720].filter((width) => width <= photo.src.width)}
-              sizes="(min-width: 768px) 240px, 40vw"
-              loading="eager"
-              decoding="async"
-              class:list={["size-full object-cover", photo.position]}
-            />
-          );
-        })
-      }
-    </div>
+    <Image
+      src={TEAM_PHOTO.src}
+      alt={TEAM_PHOTO.alt}
+      format="webp"
+      widths={[480, 960, 1440].filter((width) => width <= TEAM_PHOTO.src.width)}
+      sizes="(min-width: 768px) 480px, 70vw"
+      loading="eager"
+      decoding="async"
+      class:list={["min-h-0 w-full flex-1 rounded-[3px] bg-panel object-cover", TEAM_PHOTO.position]}
+    />
     <figcaption class="py-4 pl-2 font-serif text-[clamp(1.5rem,2.4vw,1.875rem)] leading-none italic">
       to my – {names.join(" i ")}
     </figcaption>
