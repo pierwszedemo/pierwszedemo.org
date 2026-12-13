@@ -1,0 +1,25 @@
+---
+import Accent from "./Accent.astro";
+import Middot from "./Middot.astro";
+
+/**
+ * Pigułka i tytuł podstrony – lewa kolumna `PageHeader`. Osobno, bo nagłówek
+ * /fundacja składa ją ze zdjęciem poza wyspą Tiny (patrz fundacja.astro).
+ * Pigułka to zwykły akapit – h1 jest tytuł, bo na podstronach to on niesie
+ * frazę, nie nazwa fundacji.
+ */
+interface Props {
+	eyebrow: string;
+	title: string;
+	/** `data-tina-field` tytułu – nagłówek /fundacja edytuje Tina. */
+	titleField?: string;
+}
+const { eyebrow, title, titleField } = Astro.props;
+---
+
+<p class="self-start rounded-3xl border border-hairline bg-white px-4 py-2 text-[15px] leading-snug font-semibold">
+  <Middot text={eyebrow} />
+</p>
+<h1 class="font-serif text-hero leading-[0.92] tracking-[-0.02em] text-balance" data-tina-field={titleField}>
+  <Accent text={title} />
+</h1>

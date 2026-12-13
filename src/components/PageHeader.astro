@@ -1,41 +1,29 @@
 ---
 import { fixHanging } from "../typography";
-import Accent from "./Accent.astro";
-import Middot from "./Middot.astro";
+import PageTitle from "./PageTitle.astro";
 
 /**
  * Nagłówek podstrony w języku strony głównej: pigułka nad tytułem, wielki
- * tytuł w Instrument Serif z akcentem `*…*`, obok krótki tekst albo slot
- * `aside` (licznik wpisów, numer KRS). Pigułka to zwykły akapit – h1 jest
- * tytuł, bo na podstronach to on niesie frazę, nie nazwa fundacji.
+ * tytuł w Instrument Serif z akcentem `*…*` (`PageTitle`), obok slot `aside`
+ * (licznik wpisów, data przeglądu) albo krótki akapit.
  */
 interface Props {
 	eyebrow: string;
 	title: string;
 	/** Akapit po prawej; zamiast niego można podać slot `aside`. */
 	intro?: string;
-	/** `data-tina-field` tytułu i akapitu – nagłówek /fundacja edytuje Tina. */
-	titleField?: string;
-	introField?: string;
 }
-const { eyebrow, title, intro, titleField, introField } = Astro.props;
+const { eyebrow, title, intro } = Astro.props;
 ---
 
 <header class="wrap flex flex-wrap items-end justify-between gap-x-16 gap-y-8 pt-6 pb-14 md:pt-10 md:pb-20">
   <div class="flex min-w-0 flex-[999_1_30rem] flex-col gap-7">
-    <p
-      class="self-start rounded-3xl border border-hairline bg-white px-4 py-2 text-[15px] leading-snug font-semibold"
-    >
-      <Middot text={eyebrow} />
-    </p>
-    <h1 class="font-serif text-hero leading-[0.92] tracking-[-0.02em] text-balance" data-tina-field={titleField}>
-      <Accent text={title} />
-    </h1>
+    <PageTitle eyebrow={eyebrow} title={title} />
   </div>
   {
     (intro || Astro.slots.has("aside")) && (
       <div class="flex-[1_1_20rem] text-xl text-body md:max-w-[26rem]">
-        {intro ? <p data-tina-field={introField}>{fixHanging(intro)}</p> : <slot name="aside" />}
+        {intro ? <p>{fixHanging(intro)}</p> : <slot name="aside" />}
       </div>
     )
   }
