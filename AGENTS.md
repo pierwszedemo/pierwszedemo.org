@@ -86,10 +86,13 @@ Every page is a stack of full-bleed bands with the content in `wrap` (80rem,
 the same side padding everywhere), so text starts on one line on every page.
 Parts, in `src/components/`:
 
-- `PageHeader` – pill eyebrow, a huge serif h1, a short
-  paragraph or an `aside` slot on the right. The pill is a `<p>`; on subpages
-  the h1 carries the phrase. (The homepage is the reverse – see „Not built
-  yet”.)
+- `PageHeader` – pill eyebrow, a huge serif h1 (the two together are
+  `PageTitle`), a short paragraph or an `aside` slot on the right. The pill
+  is a `<p>`; on subpages the h1 carries the phrase. (The homepage is the
+  reverse – see „Not built yet”.) `/fundacja` does not use `PageHeader`: its
+  header is laid out like the homepage hero – `PageTitle` and the tagline
+  under it in the Tina island, the founders' joint photo (`HeroPhoto`) on the
+  right, outside the island.
 - `Section` – a band (`tone`: paper, white or ink) with a serif h2 and an
   optional sentence next to it. The anchor `id` sits on the `<section>`, not on
   the h2 (which gets `<id>-naglowek` for `aria-labelledby`), so a jump to
@@ -839,8 +842,7 @@ Registry data is complete since 2026-10-20 (KRS, NIP, REGON, account).
 Annual reports (the first, for 2026, is due in 2027 – `/fundacja#sprawozdania`
 already has the slot and the sentence), a grant-logo band („Dofinansowano ze
 środków…" is mandatory on the site from the day a MKiDN or city grant is
-signed), a joint photo of the founders for the hero polaroid (it holds the
-two portraits from /fundacja side by side until then).
+signed).
 
 The homepage `<h1>` is the pill above the slogan, „Fundacja Pierwsze Demo ·
 wsparcie młodych twórców muzycznych · Gdańsk", not the slogan – the slogan
@@ -849,13 +851,18 @@ h1 is a small label and „Hej, robimy fajne rzeczy dla młodej muzyki." is the
 largest text on the page, as a `<p>`. The canvas draws the slogan as the h1;
 don't "fix" this back by promoting it.
 
-`src/assets/michal.jpg` is a phone snapshot and
-`src/assets/dzwieki-efemeryczne/ola-geppert.jpg` a 670 px stage shot – both
-fill the founders' slots on `/fundacja` and the homepage polaroid until proper
-portraits exist. `src/photos.ts` (`FOUNDER_PHOTOS`) holds them with their alt
-text and crop, for both places and the JSON-LD `Person.image`. Anything
-dropped in there must be pre-rotated and metadata-stripped first (the original
-carried an EXIF orientation tag and GPS coordinates). `HeroPhoto.astro` takes
+The founders' photos live in `src/assets/fundatorzy/`: a portrait of each
+(`michal.jpg`, `ola.jpg`) and the joint one (`razem.jpg`), phone shots from
+December 2026. `src/photos.ts` holds them with their alt text and crop:
+`FOUNDER_PHOTOS` – the portraits, for the founders' slots on `/fundacja` and
+the JSON-LD `Person.image`; `TEAM_PHOTO` – the joint photo, for the homepage
+polaroid and the `/fundacja` header (not in JSON-LD). Anything dropped in
+there must be pre-rotated, converted to sRGB, at most 1600 px wide and
+metadata-stripped first (the originals carried GPS coordinates) – re-encode
+with sharp under Node (`rotate()`, `resize`, `toColourspace("srgb")`, which
+drops metadata by default). Not `exiftool -all=` on a `sips` output: the
+result was a JPEG Astro could not read. `src/assets/michal.jpg` (the old
+Bergen snapshot) is kept but unused. `HeroPhoto.astro` takes
 `src`/`alt`/`caption` props and clips `widths` to the source size, because
 Astro refuses to upscale.
 
